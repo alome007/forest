@@ -1,0 +1,17 @@
+{
+  "id": "forest-feather",
+  "name": "Feather",
+  "subtitle": "Quiet",
+  "key_define_type": "multi",
+  "version": 2,
+  "sound": "press{1-6}.wav",
+  "defines": {},
+  "credits": [
+    {
+      "title": "Mouse click sound",
+      "author": "StevenTDZ",
+      "license": "CC0",
+      "url": "https://freesound.org/s/787883/"
+    }
+  ]
+}

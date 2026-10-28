@@ -1,0 +1,17 @@
+{
+  "id": "forest-office",
+  "name": "Office",
+  "subtitle": "Classic",
+  "key_define_type": "multi",
+  "version": 2,
+  "sound": "press{1-6}.wav",
+  "defines": {},
+  "credits": [
+    {
+      "title": "Computer Mouse Clicks & Space Bar Press – Raw Mechanical Sound",
+      "author": "ManDaKi",
+      "license": "CC0",
+      "url": "https://freesound.org/s/843786/"
+    }
+  ]
+}

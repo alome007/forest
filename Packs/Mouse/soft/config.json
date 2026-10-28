@@ -1,0 +1,17 @@
+{
+  "id": "forest-soft",
+  "name": "Soft",
+  "subtitle": "Light and muted",
+  "key_define_type": "multi",
+  "version": 2,
+  "sound": "press{1-6}.wav",
+  "defines": {},
+  "credits": [
+    {
+      "title": "Mouse Click",
+      "author": "SoundBiterSFX",
+      "license": "CC0",
+      "url": "https://freesound.org/s/730938/"
+    }
+  ]
+}

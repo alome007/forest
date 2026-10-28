@@ -1,0 +1,31 @@
+{
+  "id": "forest-blue",
+  "name": "Blue",
+  "subtitle": "Clicky",
+  "key_define_type": "multi",
+  "version": 2,
+  "sound": "press{1-6}.wav",
+  "defines": {
+    "57": "heavy{1-3}.wav",
+    "57-up": "heavy-release{1-3}.wav",
+    "28": "heavy{1-3}.wav",
+    "28-up": "heavy-release{1-3}.wav",
+    "14": "heavy{1-3}.wav",
+    "14-up": "heavy-release{1-3}.wav"
+  },
+  "credits": [
+    {
+      "title": "keyboard-typing-blue-switches",
+      "author": "aalorv",
+      "license": "CC BY 4.0",
+      "url": "https://freesound.org/s/744991/"
+    },
+    {
+      "title": "Pressing spacebar on computer mechanical keyboard.wav",
+      "author": "felipe31moreno",
+      "license": "CC BY 3.0",
+      "url": "https://freesound.org/s/515810/"
+    }
+  ],
+  "soundup": "release{1-4}.wav"
+}

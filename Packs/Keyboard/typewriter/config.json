@@ -1,0 +1,25 @@
+{
+  "id": "forest-typewriter",
+  "name": "Typewriter",
+  "subtitle": "Vintage",
+  "key_define_type": "multi",
+  "version": 2,
+  "sound": "press{1-6}.wav",
+  "defines": {
+    "57": "heavy{1-3}.wav",
+    "57-up": "heavy-release{1-3}.wav",
+    "28": "heavy{1-3}.wav",
+    "28-up": "heavy-release{1-3}.wav",
+    "14": "heavy{1-3}.wav",
+    "14-up": "heavy-release{1-3}.wav"
+  },
+  "credits": [
+    {
+      "title": "Typewriter Typing 04",
+      "author": "nvmbky",
+      "license": "CC0",
+      "url": "https://freesound.org/s/801121/"
+    }
+  ],
+  "soundup": "release{1-4}.wav"
+}

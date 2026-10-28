@@ -1,0 +1,8 @@
+// Without a Local.xcconfig, builds are signed ad hoc so anyone can build the app.
+// Ad-hoc signatures change on every build, so macOS asks for Input Monitoring again after each rebuild;
+// copy Local.xcconfig.example to Local.xcconfig and set your team to keep the permission.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
