@@ -23,8 +23,10 @@ final class SoundPlayer {
     /// Plays one sample now. `pan` runs from -1 (left) to 1 (right); `volume` from 0 to 1.
     func play(_ buffer: AVAudioPCMBuffer, pan: Float, volume: Float) throws {
         // The engine may also have been stopped by macOS when the output device changed; starting it again
-        // picks up the new device.
+        // picks up the new device. Voices still claim to be playing after that but make no sound, so they
+        // have to be stopped for the check below to start them again.
         if !engine.isRunning {
+            voices.forEach { $0.stop() }
             try engine.start()
         }
         let voice = voices[nextVoice]
