@@ -3,6 +3,13 @@
 Mechanical keyboard and typewriter sounds for any Mac keyboard, from the menu bar. Open source, so you can check
 that it is not a keylogger.
 
+<p>
+  <a href="docs/demo.mp4"><img src="docs/images/demo.png" width="330" alt="A keyboard typing in time with Forest's sounds"></a>
+  <img src="docs/images/menu.png" width="265" alt="Forest's menu: volume, eight keyboard sounds, and mouse clicks">
+</p>
+
+[Hear it in 20 seconds](docs/demo.mp4): four of the sounds, with your volume up.
+
 ## What it can and cannot do
 
 Forest needs **Input Monitoring**, the same permission a keylogger would ask for, because it has to know when a
@@ -30,6 +37,8 @@ key goes down. That is why it is open source and built so that it could not leak
 - Auto-mute during calls and recordings, and in apps you choose
 - Your own [Mechvibes](https://github.com/hainguyents13/mechvibes) sound packs
 - Launch at login
+
+<img src="docs/images/settings.png" width="560" alt="Forest's settings: typing sounds, keyboard shortcut, open at login, and the Input Monitoring permission">
 
 ## Build
 
