@@ -7,3 +7,4 @@ Config/Local.xcconfig
 tools/.cache/
 Screenshot *.png
 Forest.xcodeproj/
+__pycache__/
