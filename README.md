@@ -27,7 +27,7 @@ key goes down. That is why it is open source and built so that it could not leak
 - Softer release sounds; heavier Space, Return and Delete
 - Stereo: left-hand keys on the left, right-hand keys on the right
 - Volume, on/off switch and a global shortcut (⌃⌥E by default)
-- Auto-mute while a microphone is in use, and in apps you choose
+- Auto-mute during calls and recordings, and in apps you choose
 - Your own [Mechvibes](https://github.com/hainguyents13/mechvibes) sound packs
 - Launch at login
 

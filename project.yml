@@ -49,6 +49,7 @@ targets:
       - path: Forest/Audio/PackConfig.swift
       - path: Forest/Input/KeyMap.swift
       - path: Forest/App/Preferences.swift
+      - path: Forest/System/MicrophoneMonitor.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.danielalome.ForestTests

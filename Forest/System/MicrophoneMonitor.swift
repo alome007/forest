@@ -1,7 +1,7 @@
 import CoreAudio
 import Foundation
 
-/// Reports whether any other app is recording from an input device.
+/// Reports whether another app is on a call or recording.
 ///
 /// It asks Core Audio which processes are running audio input; it never opens a microphone itself.
 @MainActor
@@ -15,6 +15,9 @@ final class MicrophoneMonitor {
             }
         }
     }
+
+    /// The "Hey Siri" listener. It can hold the microphone open all day without anyone being on a call.
+    private static let siriListener = "com.apple.CoreSpeech"
 
     private(set) var isInUse = false
     private let onChange: (Bool) -> Void
@@ -33,6 +36,15 @@ final class MicrophoneMonitor {
         refresh()
     }
 
+    /// Whether a process with the microphone open is an app the user would want typing sounds kept out of.
+    ///
+    /// Processes without a bundle identifier are not apps. The Android emulator is one, and it keeps the
+    /// microphone open for as long as it runs.
+    static func isCallOrRecording(bundleID: String?) -> Bool {
+        guard let bundleID, !bundleID.isEmpty else { return false }
+        return bundleID != siriListener
+    }
+
     private func refresh() {
         let processes = Self.processObjects()
         // Each process reports separately when its input starts or stops.
@@ -48,6 +60,7 @@ final class MicrophoneMonitor {
         let inUse = processes.contains { process in
             Self.value(kAudioProcessPropertyIsRunningInput, of: process, as: UInt32.self) == 1
                 && Self.value(kAudioProcessPropertyPID, of: process, as: pid_t.self) != ownPID
+                && Self.isCallOrRecording(bundleID: Self.bundleID(of: process))
         }
         if inUse != isInUse {
             isInUse = inUse
@@ -63,6 +76,10 @@ final class MicrophoneMonitor {
         var objects = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
         guard AudioObjectGetPropertyData(system, &address, 0, nil, &size, &objects) == noErr else { return [] }
         return objects
+    }
+
+    private static func bundleID(of process: AudioObjectID) -> String? {
+        value(kAudioProcessPropertyBundleID, of: process, as: Unmanaged<CFString>.self)?.takeRetainedValue() as String?
     }
 
     private static func value<T>(_ selector: AudioObjectPropertySelector, of object: AudioObjectID, as _: T.Type) -> T? {
